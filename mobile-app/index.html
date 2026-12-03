@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#111111" />
+    <title>ESP Car</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>ESP32 Web Robot Car</h1>
+        <div id="status" class="bad"><span class="dot"></span><span id="status-text">NO CONNECTION</span></div>
+      </header>
+
+      <section class="card dpad">
+        <button class="hold up" data-dir="f"><span class="arrow">▲</span>Forward</button>
+        <button class="hold left" data-dir="l"><span class="arrow">◀</span>Left</button>
+        <button id="stop" class="stop"><span class="arrow">■</span>Stop</button>
+        <button class="hold right" data-dir="r"><span class="arrow">▶</span>Right</button>
+        <button class="hold down" data-dir="b"><span class="arrow">▼</span>Backward</button>
+      </section>
+
+      <section class="card voice">
+        <div id="perm" class="perm" hidden>
+          <span>Microphone access is needed for voice control.</span>
+          <button id="allow" class="allow">Allow microphone</button>
+        </div>
+
+        <button id="mic" class="mic" aria-label="Microphone">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" />
+          </svg>
+        </button>
+        <div id="mic-state" class="mic-state">Tap to speak</div>
+
+        <div class="bubble"><span class="label">Heard</span><span id="heard">-</span></div>
+        <div class="bubble"><span class="label">ESP32</span><span id="reply">-</span></div>
+        <div id="error" class="error"></div>
+        <div class="hint">forward 15, right 30, then forward 10, stop</div>
+
+        <div class="row">
+          <select id="lang" aria-label="Language">
+            <option value="en-US">English</option>
+            <option value="fr-FR">Français</option>
+          </select>
+          <label class="switch">
+            <input type="checkbox" id="keep" />
+            <span class="slider"></span>
+            <span>Keep listening</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card settings">
+        <label for="ip">ESP32 IP</label>
+        <input id="ip" type="text" inputmode="decimal" value="192.168.4.1" />
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

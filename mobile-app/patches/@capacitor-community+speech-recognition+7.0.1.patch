@@ -1,0 +1,123 @@
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.classpath b/node_modules/@capacitor-community/speech-recognition/android/.classpath
+new file mode 100644
+index 0000000..d9b92d6
+--- /dev/null
++++ b/node_modules/@capacitor-community/speech-recognition/android/.classpath
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<classpath>
++	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-25/"/>
++	<classpathentry kind="con" path="org.eclipse.buildship.core.gradleclasspathcontainer"/>
++	<classpathentry kind="output" path="bin/default"/>
++</classpath>
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/checksums/checksums.lock b/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/checksums/checksums.lock
+new file mode 100644
+index 0000000..28b51f9
+Binary files /dev/null and b/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/checksums/checksums.lock differ
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/fileChanges/last-build.bin b/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/fileChanges/last-build.bin
+new file mode 100644
+index 0000000..f76dd23
+Binary files /dev/null and b/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/fileChanges/last-build.bin differ
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/fileHashes/fileHashes.lock b/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/fileHashes/fileHashes.lock
+new file mode 100644
+index 0000000..fd3c0cf
+Binary files /dev/null and b/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/fileHashes/fileHashes.lock differ
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/gc.properties b/node_modules/@capacitor-community/speech-recognition/android/.gradle/9.7.1/gc.properties
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.gradle/buildOutputCleanup/buildOutputCleanup.lock b/node_modules/@capacitor-community/speech-recognition/android/.gradle/buildOutputCleanup/buildOutputCleanup.lock
+new file mode 100644
+index 0000000..199ccfb
+Binary files /dev/null and b/node_modules/@capacitor-community/speech-recognition/android/.gradle/buildOutputCleanup/buildOutputCleanup.lock differ
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.gradle/buildOutputCleanup/cache.properties b/node_modules/@capacitor-community/speech-recognition/android/.gradle/buildOutputCleanup/cache.properties
+new file mode 100644
+index 0000000..f907c8f
+--- /dev/null
++++ b/node_modules/@capacitor-community/speech-recognition/android/.gradle/buildOutputCleanup/cache.properties
+@@ -0,0 +1,2 @@
++#Wed Nov 18 15:15:32 CET 2026
++gradle.version=9.7.1
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.gradle/vcs-1/gc.properties b/node_modules/@capacitor-community/speech-recognition/android/.gradle/vcs-1/gc.properties
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.project b/node_modules/@capacitor-community/speech-recognition/android/.project
+new file mode 100644
+index 0000000..7087191
+--- /dev/null
++++ b/node_modules/@capacitor-community/speech-recognition/android/.project
+@@ -0,0 +1,23 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<projectDescription>
++	<name>capacitor-community-speech-recognition</name>
++	<comment>Project capacitor-community-speech-recognition created by Buildship.</comment>
++	<projects>
++	</projects>
++	<buildSpec>
++		<buildCommand>
++			<name>org.eclipse.jdt.core.javabuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++		<buildCommand>
++			<name>org.eclipse.buildship.core.gradleprojectbuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++	</buildSpec>
++	<natures>
++		<nature>org.eclipse.jdt.core.javanature</nature>
++		<nature>org.eclipse.buildship.core.gradleprojectnature</nature>
++	</natures>
++</projectDescription>
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/.settings/org.eclipse.buildship.core.prefs b/node_modules/@capacitor-community/speech-recognition/android/.settings/org.eclipse.buildship.core.prefs
+new file mode 100644
+index 0000000..68c9fab
+--- /dev/null
++++ b/node_modules/@capacitor-community/speech-recognition/android/.settings/org.eclipse.buildship.core.prefs
+@@ -0,0 +1,2 @@
++connection.project.dir=../../../../android
++eclipse.preferences.version=1
+diff --git a/node_modules/@capacitor-community/speech-recognition/android/src/main/java/com/getcapacitor/community/speechrecognition/SpeechRecognition.java b/node_modules/@capacitor-community/speech-recognition/android/src/main/java/com/getcapacitor/community/speechrecognition/SpeechRecognition.java
+index a99ea69..5130107 100644
+--- a/node_modules/@capacitor-community/speech-recognition/android/src/main/java/com/getcapacitor/community/speechrecognition/SpeechRecognition.java
++++ b/node_modules/@capacitor-community/speech-recognition/android/src/main/java/com/getcapacitor/community/speechrecognition/SpeechRecognition.java
+@@ -45,14 +45,7 @@ public class SpeechRecognition extends Plugin implements Constants {
+     @Override
+     public void load() {
+         super.load();
+-        bridge
+-            .getWebView()
+-            .post(() -> {
+-                speechRecognizer = SpeechRecognizer.createSpeechRecognizer(bridge.getActivity());
+-                SpeechRecognitionListener listener = new SpeechRecognitionListener();
+-                speechRecognizer.setRecognitionListener(listener);
+-                Logger.info(getLogTag(), "Instantiated SpeechRecognizer in load()");
+-            });
++        // The recognizer is created lazily in beginListening(); creating it at startup can crash the app
+     }
+ 
+     @PluginMethod
+@@ -88,6 +81,7 @@ public class SpeechRecognition extends Plugin implements Constants {
+     public void stop(final PluginCall call) {
+         try {
+             stopListening();
++            call.resolve();
+         } catch (Exception ex) {
+             call.reject(ex.getLocalizedMessage());
+         }
+@@ -213,12 +207,12 @@ public class SpeechRecognition extends Plugin implements Constants {
+             .post(() -> {
+                 try {
+                     SpeechRecognition.this.lock.lock();
+-                    if (SpeechRecognition.this.listening) {
++                    if (SpeechRecognition.this.listening && speechRecognizer != null) {
+                         speechRecognizer.stopListening();
+-                        SpeechRecognition.this.listening(false);
+                     }
++                    SpeechRecognition.this.listening(false);
+                 } catch (Exception ex) {
+-                    throw ex;
++                    Logger.error(getLogTag(), "stopListening failed", ex);
+                 } finally {
+                     SpeechRecognition.this.lock.unlock();
+                 }
